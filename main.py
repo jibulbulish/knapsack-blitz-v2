@@ -25,13 +25,8 @@ def dp_cap(it, W, tv):
     ones, hi, mask, lm = _cc(W + 1, B)
     dp = 0
     b1 = B - 1
-    von = {}
     for w, v in it:
-        vo = von.get(v)
-        if vo is None:
-            vo = v * ones
-            von[v] = vo
-        cand = ((dp + vo) << (w * B)) & mask
+        cand = ((dp + v * ones) << (w * B)) & mask
         d = (dp + hi) - cand
         g = d & hi
         s = g - (g >> b1)
@@ -46,13 +41,9 @@ def dp_val(it, tv, tw, W):
     inf = 1 << K
     dp = (inf * ones) ^ inf
     b1 = B - 1
-    won = {}
     li = {}
     for w, v in it:
-        wo = won.get(w)
-        if wo is None:
-            wo = w * ones
-            won[w] = wo
+        wo = w * ones
         l = li.get(v)
         if l is None:
             l = inf * (((1 << (v * B)) - 1) // lm)
